@@ -1,69 +1,37 @@
+# Shopee Statistics
 
-# Hướng Dẫn Chạy Đoạn Mã JavaScript Thông Qua Bảng Console
+A lightweight, open-source Chromium Manifest V3 extension for understanding your own Shopee purchase history. The community edition replaces the legacy console script and bookmarklet.
 
-## Mô Tả
+## Features
 
-Đoạn mã thống kê tổng số tiền đã chi tiêu, tổng số đơn hàng bạn đã mua trên shopee
+- Scan completed orders from an active, signed-in Shopee tab.
+- View spending, completed orders, purchased quantity and estimated savings.
+- Review monthly spending and live scan progress.
+- English interface, light/dark appearance and local-only processing.
 
-## Hướng Dẫn Sử Dụng
+Paid and advanced features, including licensing, review audits, product intelligence, price monitoring and external integrations, are not included.
 
-## Cách 1: Chạy mã qua bảng điều khiển (Console)
-### Bước 1: Mở Bảng Console
+## Installation
 
-1. Mở trình duyệt (Chrome, Firefox, Edge, v.v...).
-2. Nhấn **F12** hoặc **Ctrl + Shift + I** để mở công cụ phát triển.
-3. Chuyển sang tab **Console**.
+1. Clone this repository or download the source ZIP and extract it.
+2. Open chrome://extensions in a Chromium browser.
+3. Enable Developer mode, select **Load unpacked**, and choose the repository root.
+4. Sign in to your own Shopee account, open the extension, and select **Scan orders**. Keep the popup open until completion.
 
-### Bước 2: Dán Đoạn Mã JavaScript
+No build step or dependencies are required.
 
-1. Sao chép đoạn mã dưới đây:
-   ```javascript
-   javascript:(function(){
-     fetch("https://raw.githubusercontent.com/lowji194/Shopee-statistics/refs/heads/main/thong-ke-chi-tieu-shopee.js")
-     .then(r => r.text())
-     .then(eval)
-     .catch(e => console.error("Lỗi:", e));
-   })();
+## Market compatibility
 
-2. Dán vào bảng điều khiển (Console) và nhấn Enter.
+The original implementation targets Vietnam. This edition recognizes the Vietnam, Indonesia, Thailand, Philippines, Malaysia, Singapore, Taiwan and Brazil storefronts and formats results in their respective currencies. Other storefronts are experimental: API paths, price scaling and schemas may differ. Live account testing is required before claiming full compatibility.
 
-## Cách 2: Thêm Bookmark vào Trình duyệt
-### Bước 1: Tạo Bookmark
+## Privacy and limitations
 
-1. Mở trình duyệt (Chrome, Firefox, Edge, v.v...).
-2. Nhấn vào biểu tượng **Bookmarks** hoặc mở thanh **Bookmark Bar** (thanh dấu trang) nếu chưa có.
-   - Nếu bạn chưa bật thanh dấu trang, có thể bật lên bằng cách nhấn **Ctrl + Shift + B** (Windows) hoặc **Cmd + Shift + B** (Mac).
-   
-3. Kéo chuột vào thanh dấu trang và nhấn **Right-click** (chuột phải) vào một khu vực trống trên thanh dấu trang, sau đó chọn **Add page...** hoặc **Add bookmark...**.
+The extension requests active-tab and scripting permissions only. It reads order responses in the active Shopee tab on demand, does not extract credentials, transmit data to third parties or persist order history. Reports are discarded when the popup closes. Complete any sign-in or verification on Shopee itself. The unofficial order API may change without notice; savings and refund allocations are estimates, not accounting records.
 
-### Bước 2: Thêm Bookmark với Đoạn Mã JavaScript
+## Development
 
-1. Trong hộp thoại hiện lên, điền thông tin như sau:
-   - **Name**: Tên bookmark mà bạn muốn (Ví dụ: "Chạy Mã Shopee").
-   - **URL**: Dán đoạn mã JavaScript sau vào ô URL:
-     ```javascript
-     javascript:(function(){
-       fetch("https://raw.githubusercontent.com/lowji194/Shopee-statistics/refs/heads/main/thong-ke-chi-tieu-shopee.js")
-       .then(r => r.text())
-       .then(eval)
-       .catch(e => console.error("Lỗi:", e));
-     })();
-     ```
+Run `npm test` to execute the statistics tests. Source is organized into the popup, completed-order scanner and statistics module. Contributions and reproducible bug reports are welcome; never include private order data or tokens.
 
-2. Nhấn **Save** hoặc **Add** để lưu bookmark.
+## License and attribution
 
-### Bước 3: Chạy Đoạn Mã
-
-1. Để chạy đoạn mã JavaScript, chỉ cần nhấn vào bookmark mà bạn vừa tạo.
-
-# Chúc bạn thành công!
-
----
-
-## ☕ Buy me a coffee
-
-Nếu dự án này hữu ích với bạn, hãy mời mình một ly cà phê để ủng hộ việc duy trì và phát triển dự án. Cảm ơn bạn!
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" width="300" alt="Donate — scan the QR code"></a>
-</p>
+MIT. Independently maintained by [Nguyen The Loi](https://theloi.io.vn). Shopee is a trademark of its respective owner. This project is not affiliated with or endorsed by Shopee.
