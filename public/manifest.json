@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "version": "1.2.0",
+  "default_locale": "vi",
+  "minimum_chrome_version": "114",
+  "author": "Nguyễn Thế Lợi",
+  "homepage_url": "https://theloi.io.vn",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "96": "icon/96.png",
+    "128": "icon/128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage",
+    "cookies",
+    "notifications",
+    "alarms",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://shopee.vn/*",
+    "https://*.shopee.vn/*",
+    "https://theloi.io.vn/*",
+    "https://anotepad.com/*",
+    "https://dpaste.org/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["shopee-main-world.js"],
+      "matches": ["https://shopee.vn/*"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "strip_frame_ancestors",
+        "enabled": true,
+        "path": "rules/strip-frame-ancestors.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "__MSG_extName__",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://shopee.vn/*"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["content-scripts/shopee-net-tap.js"]
+    },
+    {
+      "matches": ["https://shopee.vn/*"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": ["content-scripts/shopee-bridge.js"]
+    },
+    {
+      "matches": ["https://shopee.vn/*"],
+      "js": ["content-scripts/shopee-pdp.js"]
+    },
+    {
+      "matches": ["https://shopee.vn/*"],
+      "js": ["content-scripts/shopee-widget.js"]
+    },
+    {
+      "matches": ["https://shopee.vn/*"],
+      "js": ["content-scripts/shopee-grid-badges.js"]
+    }
+  ]
+}
