@@ -215,3 +215,16 @@ Mã nguồn mở trong kho lưu trữ này được phát hành theo giấy phé
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kjpbkmpjjjeibjbcdaojpiigehdplogo"><strong>Cài đặt Thống Kê Sộp Pe trên Chrome Web Store</strong></a>
 </p>
+
+---
+
+## ☕ Buy me a coffee
+
+If you find this project useful, consider buying me a coffee to support its maintenance and development. Thank you!
+
+<p align="center">
+  <a href="https://theloi.io.vn/pay/"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" width="260" alt="Donate — scan the QR code"></a>
+</p>
+<p align="center">
+  <sub>Support via <strong>PayPal</strong> (<code>theloi194@gmail.com</code>) · <strong>VietinBank</strong> (<code>0963159294</code>) · <strong>USDT BEP20</strong> — <a href="https://theloi.io.vn/pay/">theloi.io.vn/pay</a></sub>
+</p>
